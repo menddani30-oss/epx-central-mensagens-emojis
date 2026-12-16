@@ -7,6 +7,9 @@
 <meta name="application-name" content="EPX">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="EPX">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -135,5 +138,10 @@
  <div class="qrModalInner"><button type="button" id="closeQr" aria-label="Fechar">✕</button><img id="modalQrImage" alt="QR Code ampliado"><p id="modalQrCaption"></p></div>
 </div>
 <script src="app.js" defer></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+ window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(error => console.error('Falha ao registrar o app offline:', error)));
+}
+</script>
 </body>
 </html>

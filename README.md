@@ -1,32 +1,29 @@
 # EPX — Central de Mensagens & Emojis V1.7
 
-Aplicativo web estático para navegar por mensagens, emojis e ferramentas de escrita, com suporte a vários idiomas.
+Aplicativo web estático para navegar por mensagens, emojis e ferramentas de escrita, com suporte a vários idiomas. O pacote também inclui configuração PWA para instalar o app no celular e abrir uma versão já carregada sem conexão.
 
 ## Arquivos
 
 Todos os arquivos necessários ficam juntos nesta pasta, sem subpastas:
 
 - `index.html`: página principal.
-- `styles.css`: estilos e layout responsivo.
-- `app.js`: interações e conteúdo do aplicativo.
+- `styles.css` e `app.js`: estilos, interações e conteúdo.
+- `manifest.json`: nome, ícones e configuração de instalação.
+- `sw.js`: cache do app shell e suporte offline.
 - Arquivos `.png`: ícones do app e QR Codes de apoio.
 - `.nojekyll` e `.gitignore`: configuração para publicação e controle de arquivos temporários.
 
-## Abrir localmente
-
-Abra `index.html` no navegador. O projeto não exige instalação de dependências nem etapa de compilação. Para testar por um servidor local, execute nesta pasta:
-
-```bash
-python3 -m http.server 8000
-```
-
-Depois acesse `http://localhost:8000`.
-
 ## Publicar pelo GitHub Pages
 
-1. Crie o repositório e envie todos os arquivos desta pasta diretamente para a raiz do repositório.
-2. No GitHub, abra **Settings → Pages**.
-3. Em **Build and deployment**, escolha **Deploy from a branch**, selecione a branch principal e a pasta `/ (root)`, e salve.
-4. Aguarde a publicação e use o endereço exibido na área do GitHub Pages.
+1. Extraia o ZIP no computador.
+2. Envie **todos os arquivos que estão dentro do ZIP** diretamente para a raiz do repositório `epx-central-mensagens-emojis`, substituindo os arquivos antigos. Não envie somente o ZIP nem uma pasta contendo os arquivos.
+3. No GitHub, abra **Settings → Pages** e confirme **Deploy from a branch**, a branch principal e a pasta `/ (root)`.
+4. Aguarde a publicação do GitHub Pages.
 
-O HTML aponta para `styles.css`, `app.js` e os arquivos de imagem na mesma pasta, então o app continua funcionando sem subpastas.
+## Instalar no Android
+
+1. Abra `https://menddani30-oss.github.io/epx-central-mensagens-emojis/` no Chrome e aguarde o carregamento.
+2. Se o app já estava aberto, atualize a página depois da publicação.
+3. Abra o menu do Chrome (⋮) e escolha **Instalar app**. Se essa opção não aparecer, use **Adicionar à tela inicial**.
+
+O manifesto e o service worker usam caminhos relativos para funcionar no endereço do repositório GitHub Pages. A primeira visita precisa de conexão para carregar o app e preparar o modo offline.
