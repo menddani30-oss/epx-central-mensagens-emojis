@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F4F1EC">
+<meta name="application-name" content="EPX">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EPX">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<title>EPX — Central de Mensagens & Emojis V1.7</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+ <div class="brand"><img class="brandIcon" src="epx-icon.png" alt="Ícone EPX"><span>EPX</span> • CENTRAL CRIATIVA • V1.7</div>
+ <h1>💬 Mensagens & Emojis</h1>
+ <p class="sub" id="appSubtitle">Tudo separado por abas e caminhos: mensagens, emojis e surpresa. ✨</p>
+ <div class="languageBar">
+  <label for="languageSelect" id="languageLabel">🌐 Idioma</label>
+  <select id="languageSelect" aria-label="Idioma do aplicativo">
+   <option value="pt-BR">🇧🇷 Português (Brasil)</option>
+   <option value="en">🇺🇸 English</option>
+   <option value="ja">🇯🇵 日本語</option>
+   <option value="zh-CN">🇨🇳 简体中文</option>
+   <option value="ko">🇰🇷 한국어</option>
+  </select>
+ </div>
+</header>
+<main class="wrap">
+ <nav class="mainTabs" aria-label="Seções principais">
+  <button class="mainTab active" data-view="messagesView">💬 Mensagens</button>
+  <button class="mainTab" data-view="emojiView">😀 Emojis</button>
+  <button class="mainTab" data-view="surpriseView">🎲 Surpresa</button>
+  <button class="mainTab" data-view="writerView">✍️ Escrever</button>
+  <button class="mainTab" data-view="donateView">💚 Apoiar</button>
+ </nav>
+
+ <section id="messagesView" class="view active">
+  <div class="intro panel">
+   <h2>💬 Biblioteca de mensagens</h2>
+   <p class="hint">Entre por categoria, encontre a situação certa e copie a resposta que combina com a interação.</p>
+  </div>
+  <div class="toolbar">
+   <input id="search" type="search" placeholder="🔎 Buscar mensagem..." aria-label="Pesquisar mensagem">
+   <select id="sort" aria-label="Filtro"><option value="all">Todas</option><option value="fav">⭐ Favoritas</option><option value="history">🕘 Copiadas</option></select>
+   <select id="tone" aria-label="Estilo"><option value="all">Todos os estilos</option><option value="natural">🙂 Natural</option><option value="discreet">🤍 Discreto</option><option value="fun">😂 Divertido</option><option value="elegant">💎 Elegante</option></select>
+  </div>
+  <div class="pathTitle"><span>📂 Caminhos de mensagens</span><small>Escolha primeiro a situação</small></div>
+  <nav class="tabs categoryTabs" id="tabs"></nav>
+  <div class="sectiontitle"><h2 id="listTitle">🌟 Todas as mensagens</h2><span class="count" id="count"></span></div>
+  <section class="grid" id="messages"></section>
+ </section>
+
+ <section id="emojiView" class="view">
+  <div class="intro panel">
+   <h2>😀 Biblioteca de emojis</h2>
+   <p class="hint">Emojis separados por grupos. Abra uma categoria e toque no emoji para copiar individualmente.</p>
+  </div>
+  <div class="pathTitle"><span>📂 Caminhos de emojis</span><small>Escolha um grupo</small></div>
+  <nav class="tabs" id="emojiTabs"></nav>
+  <div class="emojiGrid" id="emojiGrid"></div>
+ </section>
+
+ <section id="surpriseView" class="view">
+  <div class="panel surprisePanel">
+   <div class="surpriseIcon">🎲</div>
+   <h2>Mensagem surpresa</h2>
+   <p class="hint">Escolha uma situação e deixe o aplicativo selecionar uma resposta adequada. Ele evita repetir a última mensagem sorteada.</p>
+   <label for="surpriseCategory">📂 Caminho da interação</label>
+   <select id="surpriseCategory" class="fullSelect">
+    <option value="all">🌟 Qualquer situação</option>
+    <option value="welcome">👋 Boas-vindas</option><option value="gift">🎁 Presentes</option>
+    <option value="likes">❤️ Curtidas</option><option value="follow">➕ Seguidores</option>
+    <option value="chat">💬 Comentários</option><option value="fun">😂 Humor</option>
+    <option value="game">🎮 Games</option><option value="support">🤝 Apoio</option>
+    <option value="goodbye">🌙 Despedidas</option>
+   </select>
+   <div class="randomText" id="randomText">Sua mensagem surpresa aparecerá aqui. ✨</div>
+   <div class="actions centered">
+    <button class="primary" id="randomBtn">🎲 Sortear mensagem</button>
+    <button class="secondary" id="randomCopy">📋 Copiar</button>
+   </div>
+   <p class="hint note">Dica: selecione uma situação para receber respostas mais adequadas ao que aconteceu na live.</p>
+  </div>
+ </section>
+
+ <section id="writerView" class="view">
+  <div class="panel">
+   <h2>✍️ Escreva sua própria mensagem</h2>
+   <p class="hint">Digite livremente, revise o texto e copie para usar na live, no chat ou em qualquer outro lugar.</p>
+   <textarea id="manualText" class="writerArea" placeholder="Escreva sua mensagem aqui..."></textarea>
+   <div class="writerTools">
+    <button class="primary" id="reviewText">✨ Revisar texto</button>
+    <button class="secondary" id="copyManual">📋 Copiar texto</button>
+    <button class="secondary" id="clearManual">🗑️ Limpar</button>
+   </div>
+   <p class="writerStatus" id="writerStatus">A revisão funciona sem internet e ajusta espaços, pontuação, início de frases e alguns erros comuns de escrita. Para uma análise gramatical completa, seria necessário um corretor linguístico online.</p>
+  </div>
+ </section>
+
+ <section id="donateView" class="view">
+  <div class="intro panel">
+   <h2 id="donateTitle">💚 Apoie o EPX</h2>
+   <p class="hint" id="donateIntro">Se este aplicativo é útil para você, considere apoiar voluntariamente sua continuidade e desenvolvimento.</p>
+  </div>
+  <div class="grid donateGrid">
+   <article class="msg donateCard">
+    <div><span class="tag" id="pixTag">🇧🇷 BRASIL · PIX</span><h2 id="pixTitle">Contribuição via Pix</h2>
+    <p class="hint" id="pixHint">Escaneie o QR Code com o aplicativo do seu banco. Você escolhe o valor.</p></div>
+    <button class="qrButton" type="button" data-qr="pix"><img src="pix-qr.png" alt="QR Code Pix para contribuição voluntária"><span id="pixQrCaption">Toque para ampliar o QR Code Pix</span></button>
+    <div class="addressBox"><small id="pixKeyLabel">Chave Pix aleatória</small><code>81dbe1c6-09b0-4d1f-b606-64bf5a2c9322</code></div>
+    <button class="primary" id="copyPix">📋 Copiar chave Pix</button>
+    <p class="hint" id="pixMessage">Mensagem sugerida: Meu singelo apoio ao projeto EPX! 💚</p>
+   </article>
+   <article class="msg donateCard">
+    <div><span class="tag" id="usdtTag">🌎 INTERNACIONAL · USDT</span><h2 id="usdtTitle">Contribuição em USDT</h2>
+    <p class="hint" id="usdtHint">Apoio voluntário usando Tether (USDT).</p></div>
+    <button class="qrButton" type="button" data-qr="usdt"><img src="usdt-qr.png" alt="QR Code com endereço público USDT"><span id="usdtQrCaption">Toque para ampliar o QR Code USDT</span></button>
+    <div class="addressBox"><small id="usdtAddressLabel">Endereço público de recebimento</small><code>0x984002b09737661e0a9D681B8A155f0238dEea31</code></div>
+    <button class="primary" id="copyUsdt">📋 Copiar endereço</button>
+    <div class="networkBox"><strong id="networksTitle">Redes aceitas</strong><p>✓ Ethereum (ERC-20)<br>✓ Polygon</p></div>
+    <div class="warningBox"><strong id="warningTitle">⚠️ Atenção antes de enviar</strong><p id="warningText">Envie somente USDT pela rede Ethereum (ERC-20) ou Polygon. Não utilize outras redes nem outros ativos. Confirme a rede antes de concluir a transferência.</p></div>
+   </article>
+  </div>
+  <p class="donateFoot" id="donateFoot">Doações espontâneas e voluntárias. Não há assinatura, cobrança ou bloqueio de funcionalidades. Nunca compartilhe senhas ou chaves privadas.</p>
+ </section>
+
+ <footer>EPX • Central de comunicação para lives • Seus favoritos e histórico ficam salvos neste dispositivo.</footer>
+</main>
+<div class="toast" id="toast">Copiado! 📋</div>
+<div class="qrModal" id="qrModal" role="dialog" aria-modal="true" aria-label="QR Code ampliado">
+ <div class="qrModalInner"><button type="button" id="closeQr" aria-label="Fechar">✕</button><img id="modalQrImage" alt="QR Code ampliado"><p id="modalQrCaption"></p></div>
+</div>
+<script src="app.js" defer></script>
+</body>
+</html>
