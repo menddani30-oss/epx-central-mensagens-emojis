@@ -1,4 +1,4 @@
-const CACHE_NAME = 'epx-pwa-v1.8-20261217';
+const CACHE_NAME = 'epx-pwa-v1.8-emoji-ui-20261217';
 const APP_SHELL = [
   './',
   './index.html',

@@ -169,6 +169,7 @@ const emojiSets = {
 "🔥 Reações":"🔥 ✨ ⭐ 🌟 💫 ⚡ 💥 💯 🎉 🎊 🥳 🏆 🥇 💎 🚀 🎯 👀 😱 😳 🤯 🙌 👏 💪 🍀 🌈"
 };
 let activeCat="all", activeEmoji=Object.keys(emojiSets)[0], currentRandom=null, lastRandom=-1;
+let currentSurpriseEmoji=null,lastSurpriseEmoji=null;
 function safeStorageGet(key,fallback=null){try{return typeof localStorage!=="undefined"?localStorage.getItem(key)??fallback:fallback}catch(error){return fallback}}
 function safeStorageSet(key,value){try{if(typeof localStorage==="undefined")return false;localStorage.setItem(key,value);return true}catch(error){return false}}
 function loadStoredArray(key,valid,maxItems){try{const value=JSON.parse(safeStorageGet(key,"[]"));return Array.isArray(value)?value.filter(valid).slice(0,maxItems):[]}catch(error){return[]}}
@@ -243,8 +244,29 @@ $("#topicSearch").addEventListener("input",renderTopics);$("#topicCategory").add
 $("#topicRandomBtn").onclick=drawRandomTopic;$("#topicRandomCopy").onclick=()=>currentTopic?copyText(currentTopic.text):toast(tr("topicDrawFirst"));
 $("#search").addEventListener("input",renderMessages);$("#sort").onchange=renderMessages;$("#tone").onchange=renderMessages;
 document.querySelectorAll(".quick").forEach(b=>b.onclick=()=>copyText(b.dataset.text));
-function renderEmojiTabs(){$("#emojiTabs").innerHTML=Object.keys(emojiSets).map(k=>`<button class="tab ${activeEmoji===k?"active":""}" data-emojicat="${k}">${k}</button>`).join("");document.querySelectorAll("[data-emojicat]").forEach(b=>b.onclick=()=>{activeEmoji=b.dataset.emojicat;renderEmojiTabs();renderEmojis()})}
+function renderEmojiTabs(){$("#emojiTabs").innerHTML=Object.keys(emojiSets).map(k=>`<button class="tab ${activeEmoji===k?"active":""}" data-emojicat="${k}">${k}</button>`).join("");document.querySelectorAll("[data-emojicat]").forEach(b=>b.onclick=()=>{activeEmoji=b.dataset.emojicat;resetEmojiSurprise();renderEmojiTabs();renderEmojis()})}
 function renderEmojis(){$("#emojiGrid").innerHTML=emojiSets[activeEmoji].split(" ").map(e=>`<button class="emoji" title="Copiar ${e}">${e}</button>`).join("");document.querySelectorAll(".emoji").forEach(b=>b.onclick=()=>copyText(b.textContent))}
+function resetEmojiSurprise(){
+ currentSurpriseEmoji=null;
+ const labels=emojiUiTranslations[currentLanguage]||emojiUiTranslations["pt-BR"];
+ $("#emojiSurpriseResult").textContent="🎲";
+ $("#emojiSurpriseResult").setAttribute("aria-label",labels.waiting);
+ $("#copyRandomEmoji").disabled=true;
+}
+function drawRandomEmoji(){
+ const pool=(emojiSets[activeEmoji]||"").split(/\s+/).filter(Boolean);
+ if(!pool.length)return;
+ let choices=pool.filter(emoji=>emoji!==lastSurpriseEmoji);
+ if(!choices.length)choices=pool;
+ currentSurpriseEmoji=choices[Math.floor(Math.random()*choices.length)];
+ lastSurpriseEmoji=currentSurpriseEmoji;
+ const labels=emojiUiTranslations[currentLanguage]||emojiUiTranslations["pt-BR"];
+ $("#emojiSurpriseResult").textContent=currentSurpriseEmoji;
+ $("#emojiSurpriseResult").setAttribute("aria-label",`${labels.result}: ${currentSurpriseEmoji}`);
+ $("#copyRandomEmoji").disabled=false;
+}
+$("#drawRandomEmoji").onclick=drawRandomEmoji;
+$("#copyRandomEmoji").onclick=()=>currentSurpriseEmoji?copyText(currentSurpriseEmoji):null;
 
 function revisePortugueseText(input){
  let text=input.replace(/\r\n?/g,"\n").replace(/[ \t]+/g," ");
@@ -378,6 +400,13 @@ ko:{
  allPath:"🌟 任意场景",welcome:"👋 欢迎",gift:"🎁 礼物",likes:"❤️ 点赞",follow:"➕ 关注者",chat:"💬 评论",humor:"😂 幽默",game:"🎮 游戏",support:"🤝 支持",goodbye:"🌙 告别"
 }
 };
+const emojiUiTranslations={
+ "pt-BR":{title:"🎲 Emoji-surpresa",hint:"Sorteie um emoji do grupo selecionado. Troque de grupo para explorar outras opções.",draw:"🎲 Sortear emoji",copy:"📋 Copiar emoji",waiting:"Nenhum emoji sorteado ainda",result:"Emoji sorteado"},
+ en:{title:"🎲 Surprise emoji",hint:"Pick a random emoji from the selected group. Switch groups to explore other options.",draw:"🎲 Pick an emoji",copy:"📋 Copy emoji",waiting:"No emoji drawn yet",result:"Random emoji"},
+ ja:{title:"🎲 おまかせ絵文字",hint:"選択中のグループから絵文字を選びます。グループを切り替えて別の候補を試せます。",draw:"🎲 絵文字を選ぶ",copy:"📋 絵文字をコピー",waiting:"絵文字はまだ選ばれていません",result:"選ばれた絵文字"},
+ ko:{title:"🎲 랜덤 이모지",hint:"선택한 그룹에서 이모지를 뽑습니다. 그룹을 바꾸면 다른 이모지를 만나볼 수 있어요.",draw:"🎲 이모지 뽑기",copy:"📋 이모지 복사",waiting:"아직 이모지를 뽑지 않았어요",result:"뽑힌 이모지"},
+ "zh-CN":{title:"🎲 随机表情",hint:"从当前选定的分组中随机抽取表情。切换分组即可探索其他表情。",draw:"🎲 抽取表情",copy:"📋 复制表情",waiting:"尚未抽取表情",result:"抽取的表情"}
+};
 let currentLanguage=safeStorageGet("epx_language","pt-BR");
 if(!translations[currentLanguage])currentLanguage="pt-BR";
 function tr(key){return (translations[currentLanguage]||translations["pt-BR"])[key]||translations["pt-BR"][key]||key}
@@ -392,20 +421,28 @@ const epxTabIcons = {
 };
 function refreshEpxTabIcons(){
  const keys=['messages','topics','emoji','surprise','writer','donate'];
- document.querySelectorAll('.mainTab').forEach((b,i)=>{
-  const label=(window.epxCurrentTabLabels||[])[i] || b.textContent.trim();
-  b.innerHTML=(epxTabIcons[keys[i]]||'')+'<span>'+label+'</span>';
- });
+	 document.querySelectorAll('.mainTab').forEach((b,i)=>{
+	  const rawLabel=(window.epxCurrentTabLabels||[])[i] || b.textContent.trim();
+	  const label=rawLabel.replace(/^[^\p{L}\p{N}]+/u,'').trim();
+	  b.innerHTML=(epxTabIcons[keys[i]]||'')+'<span>'+label+'</span>';
+	 });
 }
 
 function applyLanguage(){
  const t=translations[currentLanguage]||translations["pt-BR"];
- document.documentElement.lang=currentLanguage;
- $("#languageSelect").value=currentLanguage;
- $("#languageLabel").textContent=t.language;
- $("#appSubtitle").textContent=t.subtitle;
- window.epxCurrentTabLabels=t.tabs; refreshEpxTabIcons();
-	$("#messagesView .intro h2").textContent=t.msgTitle;
+	 document.documentElement.lang=currentLanguage;
+	 $("#languageSelect").value=currentLanguage;
+	 $("#languageLabel").textContent=t.language;
+	 $("#appSubtitle").textContent=t.subtitle;
+	 const emojiUi=emojiUiTranslations[currentLanguage]||emojiUiTranslations["pt-BR"];
+	 $("#emojiSurpriseTitle").textContent=emojiUi.title;
+	 $("#emojiSurpriseHint").textContent=emojiUi.hint;
+	 $("#drawRandomEmoji").textContent=emojiUi.draw;
+	 $("#copyRandomEmoji").textContent=emojiUi.copy;
+	 $("#emojiSurpriseResult").setAttribute("aria-label",currentSurpriseEmoji?`${emojiUi.result}: ${currentSurpriseEmoji}`:emojiUi.waiting);
+	 $("#copyRandomEmoji").disabled=!currentSurpriseEmoji;
+	 window.epxCurrentTabLabels=t.tabs; refreshEpxTabIcons();
+		$("#messagesView .intro h2").textContent=t.msgTitle;
 	$("#messagesView .intro .hint").textContent=t.msgHint;
 	$("#topicView .intro h2").textContent=t.topicTitle;$("#topicView .intro .hint").textContent=t.topicHint;
 	$("#topicSearch").placeholder=t.topicSearch;$("#topicSearch").setAttribute("aria-label",t.topicSearch.replace(/^🔎\s*/,""));
