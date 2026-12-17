@@ -118,8 +118,49 @@ const messages = [
 ['goodbye','🌙 Despedida','Foi bom ter você por aqui! Até logo, pessoal! 😎','natural'],
 ['goodbye','🌙 Despedida','A transmissão termina, mas a gratidão continua. Obrigado! 💜','elegant'],
 ['goodbye','🌙 Despedida','Hora de descansar! Valeu pela companhia e até breve. 🌙','natural'],
-['goodbye','🌙 Despedida','Não some, hein? A gente se encontra na próxima live! 😂','fun']
+['goodbye','🌙 Despedida','Não some, hein? A gente se encontra na próxima live! 😂','fun'],
+['welcome','👋 Recepção','Chegou em boa hora! Estamos começando uma parte especial da live. ✨','natural'],
+['welcome','👋 Recepção','Conta pra gente de onde você está assistindo hoje! 🌎','fun'],
+['gift','🎁 Presentes','Seu carinho chegou em grande estilo. Muito obrigado por fortalecer a transmissão! 💜','natural'],
+['gift','🎁 Presentes','Que surpresa boa no meio da live! Valeu demais pelo apoio. 🎉','fun'],
+['likes','❤️ Curtidas','Chat, será que a gente alcança mais uma meta de curtidas juntos? ❤️','fun'],
+['likes','❤️ Curtidas','Cada curtida ajuda outras pessoas a encontrarem essa transmissão. Obrigado! 🙌','discreet'],
+['follow','➕ Seguidores','Obrigado por seguir! Qual tipo de conteúdo você mais gosta de acompanhar? 💬','natural'],
+['follow','➕ Seguidores','Mais uma pessoa na comunidade! Fique à vontade para escolher o próximo assunto. ✨','fun'],
+['chat','💬 Comentários','Essa pergunta é boa! Vou responder já já, enquanto isso quero ouvir o chat também. 👀','natural'],
+['chat','💬 Comentários','Boa conversa! Quem concorda ou tem outra opinião? Pode mandar no chat. 🤝','fun'],
+['fun','😂 Humor','O chat está inspirado hoje; vou precisar de um bloco de notas só para essas ideias. 😂','fun'],
+['fun','😂 Humor','Se essa live tivesse trilha sonora agora, qual música estaria tocando? 🎶','natural'],
+['game','🎮 Games','Chat, qual estratégia vocês usariam nessa próxima etapa? 🎯','natural'],
+['game','🎮 Games','Desafio aceito! Qual regra extra deixaria essa partida mais divertida? 🎮','fun'],
+['support','🤝 Apoio','Obrigado por acompanhar! Qual parte do conteúdo mais combina com vocês? 💜','natural'],
+['support','🤝 Apoio','É muito bom construir essa comunidade junto com vocês. O que gostariam de ver por aqui? ✨','elegant'],
+['goodbye','🌙 Despedida','Antes de encerrar: qual assunto vocês querem ver na próxima live? 👋','natural'],
+['goodbye','🌙 Despedida','Obrigado pela conversa de hoje! Deixem uma ideia para o próximo conteúdo. 💬','natural']
 ].map((m,i)=>({id:i,cat:m[0],tag:m[1],text:m[2],style:m[3]||'natural'}));
+
+const topicPrompts=[
+ {cat:'live',tag:'🔴 Sobre a live',text:'Qual foi a parte mais interessante da live até agora?'} ,
+ {cat:'live',tag:'🔴 Sobre a live',text:'O que vocês acharam desse momento? Quero ouvir a opinião do chat.'},
+ {cat:'live',tag:'🔴 Sobre a live',text:'Se pudessem escolher o próximo desafio da transmissão, qual seria?'},
+ {cat:'live',tag:'🔴 Sobre a live',text:'Qual nota vocês dão para a live de hoje e por quê? 😄'},
+ {cat:'live',tag:'🔴 Sobre a live',text:'Alguém chegou agora? Estamos falando sobre o quê por aí?'} ,
+ {cat:'content',tag:'🎬 Conteúdo',text:'Que tipo de conteúdo vocês gostariam de ver nos próximos vídeos?'},
+ {cat:'content',tag:'🎬 Conteúdo',text:'Qual tema merece um vídeo mais completo aqui no canal?'},
+ {cat:'content',tag:'🎬 Conteúdo',text:'Vocês preferem um tutorial passo a passo ou um resumo direto ao ponto?'},
+ {cat:'content',tag:'🎬 Conteúdo',text:'Que assunto vocês aprenderam recentemente e recomendam para todo mundo?'},
+ {cat:'content',tag:'🎬 Conteúdo',text:'O que não pode faltar em um conteúdo desse tipo?'} ,
+ {cat:'chat',tag:'💬 Opinião do chat',text:'Vocês escolheriam a opção A ou B? Digam o motivo no chat.'},
+ {cat:'chat',tag:'💬 Opinião do chat',text:'Alguém já passou por algo parecido? Como resolveu?'},
+ {cat:'chat',tag:'💬 Opinião do chat',text:'Qual foi a melhor dica que vocês receberam sobre esse assunto?'},
+ {cat:'chat',tag:'💬 Opinião do chat',text:'Quero fazer uma rodada rápida: descrevam isso em uma palavra.'},
+ {cat:'chat',tag:'💬 Opinião do chat',text:'Que pergunta vocês fariam para alguém que entende muito desse tema?'},
+ {cat:'next',tag:'🚀 Próximos passos',text:'Qual assunto deveria virar a próxima live?'} ,
+ {cat:'next',tag:'🚀 Próximos passos',text:'Que quadro novo deixaria as próximas transmissões mais divertidas?'},
+ {cat:'next',tag:'🚀 Próximos passos',text:'Se a gente fizer uma parte dois, o que precisa aparecer nela?'},
+ {cat:'next',tag:'🚀 Próximos passos',text:'Que convidado seria legal chamar para conversar sobre esse tema?'},
+ {cat:'next',tag:'🚀 Próximos passos',text:'Qual meta ou desafio vocês gostariam de acompanhar na próxima live?'}
+].map((prompt,index)=>({...prompt,id:index}));
 
 const emojiSets = {
 "😀 Expressões":"😀 😃 😄 😁 😆 😅 😂 🤣 🥲 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😋 😛 😜 🤪 🤔 🫢 🫣 🤭 🫡 🤗 🫠 🥹 😎 🤓 🧐 🤨 😏 😒 🙄 😬 😮‍💨 🤥 😴 🥱 😪 😵‍💫 🤯 🥳 🥸 🤠",
@@ -128,12 +169,24 @@ const emojiSets = {
 "🔥 Reações":"🔥 ✨ ⭐ 🌟 💫 ⚡ 💥 💯 🎉 🎊 🥳 🏆 🥇 💎 🚀 🎯 👀 😱 😳 🤯 🙌 👏 💪 🍀 🌈"
 };
 let activeCat="all", activeEmoji=Object.keys(emojiSets)[0], currentRandom=null, lastRandom=-1;
-let favorites=JSON.parse(localStorage.getItem("epx_favs")||"[]");
-let history=JSON.parse(localStorage.getItem("epx_history")||"[]");
+function safeStorageGet(key,fallback=null){try{return typeof localStorage!=="undefined"?localStorage.getItem(key)??fallback:fallback}catch(error){return fallback}}
+function safeStorageSet(key,value){try{if(typeof localStorage==="undefined")return false;localStorage.setItem(key,value);return true}catch(error){return false}}
+function loadStoredArray(key,valid,maxItems){try{const value=JSON.parse(safeStorageGet(key,"[]"));return Array.isArray(value)?value.filter(valid).slice(0,maxItems):[]}catch(error){return[]}}
+let favorites=loadStoredArray("epx_favs",value=>Number.isInteger(value),500);
+let history=loadStoredArray("epx_history",value=>typeof value==="string",30);
 const $=s=>document.querySelector(s);
-function save(){localStorage.setItem("epx_favs",JSON.stringify(favorites));localStorage.setItem("epx_history",JSON.stringify(history))}
-function toast(msg="Copiado! 📋"){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1500)}
-async function copyText(text){try{await navigator.clipboard.writeText(text)}catch(e){const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove()}history=[text,...history.filter(x=>x!==text)].slice(0,30);save();toast()}
+function save(){safeStorageSet("epx_favs",JSON.stringify(favorites));safeStorageSet("epx_history",JSON.stringify(history))}
+function toast(msg="Copiado! 📋"){const t=$("#toast");if(!t)return;t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1500)}
+async function copyText(text){
+ let copied=false;
+ try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);copied=true}}catch(error){}
+ if(!copied){
+  let ta;
+  try{ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();copied=typeof document.execCommand==="function"&&document.execCommand("copy")}catch(error){copied=false}finally{ta?.remove()}
+ }
+ if(!copied){toast(tr("copyFailed"));return false}
+ history=[text,...history.filter(x=>x!==text)].slice(0,30);save();toast(tr("copied"));return true
+}
 function renderTabs(){$("#tabs").innerHTML=categories.map(c=>`<button class="tab ${activeCat===c.id?"active":""}" data-cat="${c.id}">${c.name}</button>`).join("");document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;renderTabs();renderMessages()})}
 function renderMessages(){
  const q=$("#search").value.toLowerCase().trim(), mode=$("#sort").value;
@@ -145,6 +198,24 @@ function renderMessages(){
  $("#messages").innerHTML=list.length?list.map(m=>`<article class="msg"><p>${m.text}</p><div class="msgfoot"><span class="tag">${m.tag}</span><div class="actions"><button class="iconbtn ${favorites.includes(m.id)?"fav":""}" data-fav="${m.id}" title="Favoritar">${favorites.includes(m.id)?"⭐":"☆"}</button><button class="primary small" data-copy="${m.id}">📋 Copiar</button></div></div></article>`).join(""):`<div class="empty">${tr("noResults")}</div>`;
  document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copyText(messages.find(m=>m.id==b.dataset.copy).text));
  document.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{const id=Number(b.dataset.fav);favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];save();renderMessages()});
+}
+let currentTopic=null;
+function renderTopics(){
+ const q=$("#topicSearch").value.toLocaleLowerCase().trim(), category=$("#topicCategory").value||"all";
+ const list=topicPrompts.filter(item=>(category==="all"||item.cat===category)&&(!q||(item.text+" "+item.tag).toLocaleLowerCase().includes(q)));
+ const topicTitleKeys={live:"topicLive",content:"topicContent",chat:"topicChat",next:"topicNext"};
+ $("#topicListTitle").textContent=category==="all"?tr("topicIdeas"):tr(topicTitleKeys[category]||"topicIdeas");
+ $("#topicCount").textContent=currentLanguage==="pt-BR"?`${list.length} ideia(s)`:currentLanguage==="en"?`${list.length} idea(s)`:currentLanguage==="ja"?`${list.length} 件`:`${list.length} 条`;
+ $("#topicGrid").innerHTML=list.length?list.map(item=>`<article class="msg topicCard"><span class="tag">${item.tag}</span><p>${item.text}</p><div class="actions"><button class="primary small" type="button" data-topic-copy="${item.id}">${tr("topicCopy")}</button></div></article>`).join(""):`<div class="empty">${tr("topicNoResults")}</div>`;
+ document.querySelectorAll("[data-topic-copy]").forEach(button=>button.onclick=()=>{const item=topicPrompts.find(entry=>entry.id===Number(button.dataset.topicCopy));if(item)copyText(item.text)});
+}
+function drawRandomTopic(){
+ const q=$("#topicSearch").value.toLocaleLowerCase().trim(), category=$("#topicCategory").value||"all";
+ const pool=topicPrompts.filter(item=>(category==="all"||item.cat===category)&&(!q||(item.text+" "+item.tag).toLocaleLowerCase().includes(q)));
+ const result=$("#topicRandomText");
+ if(!pool.length){currentTopic=null;result.textContent=tr("topicNoResults");return}
+ let choices=pool.filter(item=>item.id!==currentTopic?.id);if(!choices.length)choices=pool;
+ currentTopic=choices[Math.floor(Math.random()*choices.length)];result.textContent=currentTopic.text;
 }
 function drawRandom(){
  const selected=$("#surpriseCategory").value;
@@ -168,6 +239,8 @@ document.querySelectorAll(".mainTab").forEach(b=>b.onclick=()=>{
  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===b.dataset.view));
 });
 $("#randomBtn").onclick=drawRandom;$("#randomCopy").onclick=()=>currentRandom?copyText(currentRandom.text):toast(tr("sortFirst"));
+$("#topicSearch").addEventListener("input",renderTopics);$("#topicCategory").addEventListener("change",renderTopics);
+$("#topicRandomBtn").onclick=drawRandomTopic;$("#topicRandomCopy").onclick=()=>currentTopic?copyText(currentTopic.text):toast(tr("topicDrawFirst"));
 $("#search").addEventListener("input",renderMessages);$("#sort").onchange=renderMessages;$("#tone").onchange=renderMessages;
 document.querySelectorAll(".quick").forEach(b=>b.onclick=()=>copyText(b.dataset.text));
 function renderEmojiTabs(){$("#emojiTabs").innerHTML=Object.keys(emojiSets).map(k=>`<button class="tab ${activeEmoji===k?"active":""}" data-emojicat="${k}">${k}</button>`).join("");document.querySelectorAll("[data-emojicat]").forEach(b=>b.onclick=()=>{activeEmoji=b.dataset.emojicat;renderEmojiTabs();renderEmojis()})}
@@ -224,8 +297,8 @@ $("#clearManual").onclick=()=>{
 
 const translations={
 "pt-BR":{
- subtitle:"Tudo separado por abas e caminhos: mensagens, emojis e surpresa. ✨",language:"🌐 Idioma",
- tabs:["💬 Mensagens","😀 Emojis","🎲 Surpresa","✍️ Escrever","💚 Apoiar"],
+ subtitle:"Tudo separado por abas: mensagens, assuntos para o chat, emojis e surpresa. ✨",language:"🌐 Idioma",
+ tabs:["💬 Mensagens","💡 Assuntos","😀 Emojis","🎲 Surpresa","✍️ Escrever","💚 Apoiar"],
  msgTitle:"💬 Biblioteca de mensagens",msgHint:"Entre por categoria, encontre a situação certa e copie a resposta que combina com a interação.",
  search:"🔎 Buscar mensagem...",all:"Todas",favorites:"⭐ Favoritas",history:"🕘 Copiadas",
  styleAll:"Todos os estilos",natural:"🙂 Natural",discreet:"🤍 Discreto",fun:"😂 Divertido",elegant:"💎 Elegante",
@@ -239,11 +312,12 @@ const translations={
  noResults:"Nenhuma mensagem encontrada. Tente outra busca ou categoria. 🔎",copied:"Copiado! 📋",sortFirst:"Sorteie uma mensagem primeiro 🎲",
  typeFirst:"Digite uma mensagem primeiro ✍️",emptyCopy:"Não há texto para copiar ✍️",reviewed:"Revisão básica aplicada. Confira o resultado antes de enviar.",
  cleared:"Área limpa. Escreva uma nova mensagem quando quiser.",randomEmpty:"Ainda não há mensagens válidas nesta categoria. Escolha outra situação. ✨",
+ topicTitle:"💡 Puxar assunto",topicHint:"Perguntas curtas para movimentar o chat e conversar sobre a live, o conteúdo e o que vem por aí.",topicSearch:"🔎 Buscar um assunto...",topicAll:"🌟 Todos os assuntos",topicLive:"🔴 Sobre a live",topicContent:"🎬 Conteúdo",topicChat:"💬 Opinião do chat",topicNext:"🚀 Próximos passos",topicRandom:"🎲 Sortear pergunta",topicCopy:"📋 Copiar pergunta",topicIdeas:"💬 Ideias para o chat",topicNoResults:"Nenhuma pergunta encontrada. Tente outra busca ou categoria. 🔎",topicDrawFirst:"Sorteie uma pergunta primeiro 🎲",copyFailed:"Não foi possível copiar. Tente selecionar e copiar o texto manualmente.",
  allPath:"🌟 Qualquer situação",welcome:"👋 Boas-vindas",gift:"🎁 Presentes",likes:"❤️ Curtidas",follow:"➕ Seguidores",chat:"💬 Comentários",humor:"😂 Humor",game:"🎮 Games",support:"🤝 Apoio",goodbye:"🌙 Despedidas"
 },
 en:{
- subtitle:"Everything organized into tabs: messages, emojis and surprise. ✨",language:"🌐 Language",
- tabs:["💬 Messages","😀 Emojis","🎲 Surprise","✍️ Write","💚 Support"],msgTitle:"💬 Message library",msgHint:"Choose a category, find the right situation and copy a fitting response.",
+ subtitle:"Everything organized into tabs: messages, chat topics, emojis, and surprise. ✨",language:"🌐 Language",
+ tabs:["💬 Messages","💡 Topics","😀 Emojis","🎲 Surprise","✍️ Write","💚 Support"],msgTitle:"💬 Message library",msgHint:"Choose a category, find the right situation and copy a fitting response.",
  search:"🔎 Search messages...",all:"All",favorites:"⭐ Favorites",history:"🕘 Recently copied",styleAll:"All styles",natural:"🙂 Natural",discreet:"🤍 Discreet",fun:"😂 Fun",elegant:"💎 Elegant",
  paths:"📂 Message categories",choose:"Choose a situation first",surpriseTitle:"Surprise message",surpriseHint:"Choose a situation and let the app select a suitable response. It avoids repeating the last draw.",
  path:"📂 Interaction category",random:"🎲 Pick a message",copy:"📋 Copy",writerTitle:"✍️ Write your own message",writerHint:"Type freely, review your text and copy it for your livestream, chat or anywhere else.",
@@ -252,11 +326,12 @@ en:{
  footer:"EPX • Livestream communication hub • Favorites and history are saved on this device.",
  noResults:"No messages found. Try another search or category. 🔎",copied:"Copied! 📋",sortFirst:"Pick a message first 🎲",typeFirst:"Enter a message first ✍️",emptyCopy:"There is no text to copy ✍️",
  reviewed:"Basic review applied. Check the result before sending.",cleared:"Text cleared. Write a new message whenever you like.",randomEmpty:"There are no valid messages in this category yet. Choose another situation. ✨",
+ topicTitle:"💡 Start a conversation",topicHint:"Short prompts to get the chat moving and talk about the livestream, content, and what comes next.",topicSearch:"🔎 Search a topic...",topicAll:"🌟 All topics",topicLive:"🔴 About the live",topicContent:"🎬 Content",topicChat:"💬 Chat opinions",topicNext:"🚀 What’s next",topicRandom:"🎲 Pick a question",topicCopy:"📋 Copy question",topicIdeas:"💬 Chat ideas",topicNoResults:"No questions found. Try another search or category. 🔎",topicDrawFirst:"Pick a question first 🎲",copyFailed:"Could not copy. Try selecting and copying the text manually.",
  allPath:"🌟 Any situation",welcome:"👋 Welcome",gift:"🎁 Gifts",likes:"❤️ Likes",follow:"➕ Followers",chat:"💬 Comments",humor:"😂 Humor",game:"🎮 Games",support:"🤝 Support",goodbye:"🌙 Goodbyes"
 },
 ja:{
- subtitle:"メッセージ、絵文字、ランダム機能をタブ別に整理。✨",language:"🌐 言語",
- tabs:["💬 メッセージ","😀 絵文字","🎲 おまかせ","✍️ 作成","💚 支援"],msgTitle:"💬 メッセージ一覧",msgHint:"カテゴリーから場面を選び、合ったメッセージをコピーできます。",
+ subtitle:"メッセージ、チャットの話題、絵文字、おまかせ機能をタブ別に整理。✨",language:"🌐 言語",
+ tabs:["💬 メッセージ","💡 話題","😀 絵文字","🎲 おまかせ","✍️ 作成","💚 支援"],msgTitle:"💬 メッセージ一覧",msgHint:"カテゴリーから場面を選び、合ったメッセージをコピーできます。",
  search:"🔎 メッセージを検索...",all:"すべて",favorites:"⭐ お気に入り",history:"🕘 コピー履歴",styleAll:"すべてのスタイル",natural:"🙂 自然",discreet:"🤍 控えめ",fun:"😂 楽しい",elegant:"💎 上品",
  paths:"📂 メッセージカテゴリー",choose:"まず場面を選択",surpriseTitle:"おまかせメッセージ",surpriseHint:"場面を選ぶと、適したメッセージをランダムに選びます。直前の結果は繰り返しません。",
  path:"📂 場面を選択",random:"🎲 メッセージを選ぶ",copy:"📋 コピー",writerTitle:"✍️ 自分のメッセージを書く",writerHint:"自由に入力し、文章を確認して配信やチャットなどにコピーできます。",
@@ -265,12 +340,13 @@ ja:{
  footer:"EPX • ライブ配信用コミュニケーションツール • お気に入りと履歴はこの端末に保存されます。",
  noResults:"メッセージが見つかりません。検索やカテゴリーを変更してください。🔎",copied:"コピーしました！📋",sortFirst:"先にメッセージを選んでください 🎲",typeFirst:"先にメッセージを入力してください ✍️",emptyCopy:"コピーするテキストがありません ✍️",
  reviewed:"基本チェックを適用しました。送信前に内容を確認してください。",cleared:"入力欄を消去しました。",randomEmpty:"このカテゴリーに有効なメッセージがありません。別の場面を選んでください。✨",
+ topicTitle:"💡 会話を始める",topicHint:"ライブ配信やコンテンツ、次の企画についてチャットで話すための質問です。",topicSearch:"🔎 話題を検索...",topicAll:"🌟 すべての話題",topicLive:"🔴 配信について",topicContent:"🎬 コンテンツ",topicChat:"💬 チャットの意見",topicNext:"🚀 次の企画",topicRandom:"🎲 質問を選ぶ",topicCopy:"📋 質問をコピー",topicIdeas:"💬 チャットの話題",topicNoResults:"質問が見つかりません。検索やカテゴリーを変更してください。🔎",topicDrawFirst:"先に質問を選んでください 🎲",copyFailed:"コピーできませんでした。テキストを選択して手動でコピーしてください。",
  allPath:"🌟 すべての場面",welcome:"👋 ようこそ",gift:"🎁 ギフト",likes:"❤️ いいね",follow:"➕ フォロワー",chat:"💬 コメント",humor:"😂 ユーモア",game:"🎮 ゲーム",support:"🤝 応援",goodbye:"🌙 お別れ"
 },
 
 ko:{
- subtitle:"메시지, 이모지, 랜덤 메시지를 탭별로 정리했습니다. ✨",language:"🌐 언어",
- tabs:["💬 메시지","😀 이모지","🎲 랜덤","✍️ 작성","💚 후원"],msgTitle:"💬 메시지 모음",msgHint:"상황에 맞는 카테고리를 선택하고 메시지를 복사하세요.",
+ subtitle:"메시지, 채팅 주제, 이모지, 랜덤 메시지를 탭별로 정리했습니다. ✨",language:"🌐 언어",
+ tabs:["💬 메시지","💡 대화 주제","😀 이모지","🎲 랜덤","✍️ 작성","💚 후원"],msgTitle:"💬 메시지 모음",msgHint:"상황에 맞는 카테고리를 선택하고 메시지를 복사하세요.",
  search:"🔎 메시지 검색...",all:"전체",favorites:"⭐ 즐겨찾기",history:"🕘 최근 복사",styleAll:"모든 스타일",natural:"🙂 자연스러움",discreet:"🤍 차분함",fun:"😂 재미",elegant:"💎 우아함",
  paths:"📂 메시지 카테고리",choose:"먼저 상황을 선택하세요",surpriseTitle:"랜덤 메시지",surpriseHint:"상황을 선택하면 어울리는 메시지를 무작위로 골라줍니다. 바로 직전 메시지는 반복하지 않습니다.",
  path:"📂 상황 선택",random:"🎲 메시지 뽑기",copy:"📋 복사",writerTitle:"✍️ 직접 메시지 작성",writerHint:"자유롭게 입력하고 내용을 확인한 뒤 라이브나 채팅에 복사하세요.",
@@ -279,6 +355,7 @@ ko:{
  footer:"EPX • 라이브 커뮤니케이션 센터 • 즐겨찾기와 기록은 이 기기에 저장됩니다.",
  noResults:"메시지를 찾을 수 없습니다. 다른 검색어나 카테고리를 선택하세요. 🔎",copied:"복사했습니다! 📋",sortFirst:"먼저 메시지를 뽑아주세요 🎲",typeFirst:"먼저 메시지를 입력하세요 ✍️",emptyCopy:"복사할 텍스트가 없습니다 ✍️",
  reviewed:"기본 검토가 적용되었습니다. 보내기 전에 내용을 확인하세요.",cleared:"입력 내용을 지웠습니다.",randomEmpty:"이 카테고리에 사용할 수 있는 메시지가 없습니다. 다른 상황을 선택하세요. ✨",
+ topicTitle:"💡 대화 시작하기",topicHint:"라이브 방송과 콘텐츠, 다음 계획에 대해 채팅을 이어갈 수 있는 짧은 질문입니다.",topicSearch:"🔎 주제 검색...",topicAll:"🌟 모든 주제",topicLive:"🔴 라이브 이야기",topicContent:"🎬 콘텐츠",topicChat:"💬 채팅 의견",topicNext:"🚀 다음 계획",topicRandom:"🎲 질문 뽑기",topicCopy:"📋 질문 복사",topicIdeas:"💬 채팅 아이디어",topicNoResults:"질문을 찾을 수 없습니다. 다른 검색어나 카테고리를 선택하세요. 🔎",topicDrawFirst:"먼저 질문을 뽑아주세요 🎲",copyFailed:"복사할 수 없습니다. 텍스트를 선택해 직접 복사해 주세요.",
  allPath:"🌟 모든 상황",welcome:"👋 환영",gift:"🎁 선물",likes:"❤️ 좋아요",follow:"➕ 팔로워",chat:"💬 댓글",humor:"😂 유머",game:"🎮 게임",support:"🤝 응원",goodbye:"🌙 작별",
  donateTitle:"💚 EPX 후원하기",donateIntro:"앱이 유용하다면 개발과 지속적인 개선을 자발적으로 후원해 주세요.",
  pixTitle:"Pix로 후원",pixHint:"은행 앱으로 QR 코드를 스캔하세요. 후원 금액은 직접 선택할 수 있습니다.",pixCaption:"눌러서 Pix QR 코드 확대",pixKey:"Pix 무작위 키 복사",
@@ -287,8 +364,8 @@ ko:{
  donateFoot:"후원은 자발적이며 일회성입니다. 구독이나 유료 기능 잠금은 없습니다. 비밀번호나 개인 키를 공유하지 마세요."
 },
 "zh-CN":{
- subtitle:"消息、表情符号和随机消息分区整理。✨",language:"🌐 语言",
- tabs:["💬 消息","😀 表情","🎲 随机","✍️ 写作","💚 支持"],msgTitle:"💬 消息库",msgHint:"选择类别，找到合适的场景并复制对应的回复。",
+ subtitle:"消息、聊天话题、表情符号和随机消息分区整理。✨",language:"🌐 语言",
+ tabs:["💬 消息","💡 话题","😀 表情","🎲 随机","✍️ 写作","💚 支持"],msgTitle:"💬 消息库",msgHint:"选择类别，找到合适的场景并复制对应的回复。",
  search:"🔎 搜索消息...",all:"全部",favorites:"⭐ 收藏",history:"🕘 最近复制",styleAll:"所有风格",natural:"🙂 自然",discreet:"🤍 低调",fun:"😂 趣味",elegant:"💎 优雅",
  paths:"📂 消息类别",choose:"请先选择场景",surpriseTitle:"随机消息",surpriseHint:"选择场景，让应用为你挑选合适的回复。不会连续重复上一条随机消息。",
  path:"📂 互动场景",random:"🎲 随机选择消息",copy:"📋 复制",writerTitle:"✍️ 编写自己的消息",writerHint:"自由输入、检查文本，然后复制到直播、聊天或其他地方。",
@@ -297,21 +374,24 @@ ko:{
  footer:"EPX • 直播沟通中心 • 收藏和历史记录保存在此设备上。",
  noResults:"未找到消息。请尝试其他搜索词或类别。🔎",copied:"已复制！📋",sortFirst:"请先随机选择一条消息 🎲",typeFirst:"请先输入消息 ✍️",emptyCopy:"没有可复制的文本 ✍️",
  reviewed:"已完成基础检查。发送前请确认文本。",cleared:"内容已清空，可以重新输入。",randomEmpty:"此类别暂无有效消息，请选择其他场景。✨",
+ topicTitle:"💡 开启话题",topicHint:"用简短问题带动聊天，聊聊直播、内容和接下来的计划。",topicSearch:"🔎 搜索话题...",topicAll:"🌟 所有话题",topicLive:"🔴 关于直播",topicContent:"🎬 内容",topicChat:"💬 聊天意见",topicNext:"🚀 接下来",topicRandom:"🎲 随机选问题",topicCopy:"📋 复制问题",topicIdeas:"💬 聊天话题",topicNoResults:"没有找到问题，请尝试其他搜索词或类别。🔎",topicDrawFirst:"请先随机选一个问题 🎲",copyFailed:"无法复制。请手动选择并复制文本。",
  allPath:"🌟 任意场景",welcome:"👋 欢迎",gift:"🎁 礼物",likes:"❤️ 点赞",follow:"➕ 关注者",chat:"💬 评论",humor:"😂 幽默",game:"🎮 游戏",support:"🤝 支持",goodbye:"🌙 告别"
 }
 };
-let currentLanguage=localStorage.getItem("epx_language")||"pt-BR";
+let currentLanguage=safeStorageGet("epx_language","pt-BR");
+if(!translations[currentLanguage])currentLanguage="pt-BR";
 function tr(key){return (translations[currentLanguage]||translations["pt-BR"])[key]||translations["pt-BR"][key]||key}
 
 const epxTabIcons = {
  messages:'<svg class="tabIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-2 2v-9.5A7.5 7.5 0 0 1 10.5 4H12a8 8 0 0 1 8 7.5Z"/><path d="M7.5 10h9M7.5 14h6"/></svg>',
+ topics:'<svg class="tabIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 14.5a6 6 0 1 1 7 0c-.8.6-1.2 1.2-1.3 2h-4.4c-.1-.8-.5-1.4-1.3-2Z"/><path d="M12 2v2M4.9 4.9l1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>',
  emoji:'<svg class="tabIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.2 2 3.5 2 3.5-2 3.5-2M9 9.5h.01M15 9.5h.01"/></svg>',
  surprise:'<svg class="tabIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg>',
  writer:'<svg class="tabIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16.5-.8 4.3 4.3-.8L19 8.5 15.5 5 4 16.5Z"/><path d="m13.8 6.7 3.5 3.5M4 21h16"/></svg>',
  donate:'<svg class="tabIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg>'
 };
 function refreshEpxTabIcons(){
- const keys=['messages','emoji','surprise','writer','donate'];
+ const keys=['messages','topics','emoji','surprise','writer','donate'];
  document.querySelectorAll('.mainTab').forEach((b,i)=>{
   const label=(window.epxCurrentTabLabels||[])[i] || b.textContent.trim();
   b.innerHTML=(epxTabIcons[keys[i]]||'')+'<span>'+label+'</span>';
@@ -325,8 +405,14 @@ function applyLanguage(){
  $("#languageLabel").textContent=t.language;
  $("#appSubtitle").textContent=t.subtitle;
  window.epxCurrentTabLabels=t.tabs; refreshEpxTabIcons();
- $("#messagesView .intro h2").textContent=t.msgTitle;
- $("#messagesView .intro .hint").textContent=t.msgHint;
+	$("#messagesView .intro h2").textContent=t.msgTitle;
+	$("#messagesView .intro .hint").textContent=t.msgHint;
+	$("#topicView .intro h2").textContent=t.topicTitle;$("#topicView .intro .hint").textContent=t.topicHint;
+	$("#topicSearch").placeholder=t.topicSearch;$("#topicSearch").setAttribute("aria-label",t.topicSearch.replace(/^🔎\s*/,""));
+	const selectedTopicCategory=$("#topicCategory").value||"all";
+	$("#topicCategory").innerHTML=`<option value="all">${t.topicAll}</option><option value="live">${t.topicLive}</option><option value="content">${t.topicContent}</option><option value="chat">${t.topicChat}</option><option value="next">${t.topicNext}</option>`;
+	$("#topicCategory").value=selectedTopicCategory;$("#topicCategory").setAttribute("aria-label",t.topicContent);
+	$("#topicRandomBtn").textContent=t.topicRandom;$("#topicRandomCopy").textContent=t.topicCopy;
  $("#search").placeholder=t.search;
  $("#sort").innerHTML=`<option value="all">${t.all}</option><option value="fav">${t.favorites}</option><option value="history">${t.history}</option>`;
  $("#tone").innerHTML=`<option value="all">${t.styleAll}</option><option value="natural">${t.natural}</option><option value="discreet">${t.discreet}</option><option value="fun">${t.fun}</option><option value="elegant">${t.elegant}</option>`;
@@ -361,11 +447,11 @@ function applyLanguage(){
  put("usdtTitle",d.usdtTitle);put("usdtHint",d.usdtHint);put("usdtQrCaption",d.usdtCaption);put("usdtAddressLabel",d.usdtAddress);
  put("copyUsdt",d.usdtCopy);put("networksTitle",d.networks);put("warningTitle",d.warningTitle);put("warningText",d.warningText);put("donateFoot",d.foot);
 
- renderTabs();renderMessages();renderEmojiTabs();renderEmojis();
+ renderTabs();renderMessages();renderTopics();renderEmojiTabs();renderEmojis();
 }
 $("#languageSelect").addEventListener("change",e=>{
  currentLanguage=e.target.value;
- localStorage.setItem("epx_language",currentLanguage);
+ safeStorageSet("epx_language",currentLanguage);
  applyLanguage();
 });
 
@@ -375,13 +461,17 @@ const pixKey="81dbe1c6-09b0-4d1f-b606-64bf5a2c9322";
 const usdtWallet="0x984002b09737661e0a9D681B8A155f0238dEea31";
 document.getElementById("copyPix").onclick=()=>copyText(pixKey);
 document.getElementById("copyUsdt").onclick=()=>copyText(usdtWallet);
-document.querySelectorAll("[data-qr]").forEach(btn=>btn.addEventListener("click",()=>{
+let qrOpener=null;
+function closeQrModal(){
+ const modal=document.getElementById("qrModal");modal.classList.remove("open");modal.setAttribute("aria-hidden","true");qrOpener?.focus();
+}
+ document.querySelectorAll("[data-qr]").forEach(btn=>btn.addEventListener("click",()=>{
+ qrOpener=btn;
  const kind=btn.dataset.qr;const img=btn.querySelector("img");
  document.getElementById("modalQrImage").src=img.src;
  document.getElementById("modalQrCaption").textContent=kind==="pix"?"QR Code Pix":"QR Code USDT — Ethereum (ERC-20) ou Polygon";
- document.getElementById("qrModal").classList.add("open");
+ const modal=document.getElementById("qrModal");modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.getElementById("closeQr").focus();
 }));
-document.getElementById("closeQr").onclick=()=>document.getElementById("qrModal").classList.remove("open");
-document.getElementById("qrModal").addEventListener("click",e=>{if(e.target.id==="qrModal")e.currentTarget.classList.remove("open")});
-
-renderTabs();renderMessages();renderEmojiTabs();renderEmojis();
+document.getElementById("closeQr").onclick=closeQrModal;
+document.getElementById("qrModal").addEventListener("click",e=>{if(e.target.id==="qrModal")closeQrModal()});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&document.getElementById("qrModal").classList.contains("open"))closeQrModal()});

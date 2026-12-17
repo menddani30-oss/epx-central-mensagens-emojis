@@ -26,7 +26,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
 @media(max-width:700px){.feature{grid-template-columns:1fr}.grid{grid-template-columns:1fr}header{position:relative}.wrap{padding-top:15px}select{flex:1}}
 
 .languageBar{display:flex;align-items:center;justify-content:center;gap:9px;margin:14px auto 0;max-width:340px}.languageBar label{font-size:12px;color:var(--muted);font-weight:750}.languageBar select{flex:1;min-width:0;padding:9px 12px}
-.mainTabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:4px 0 20px}
+.mainTabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:4px 0 20px}
 .mainTab{padding:15px 10px;background:#ffffff;border:1px solid #dce3dd;color:#647269;border-radius:15px;font-size:15px}
 .mainTab.active{background:#dce8e3;border-color:#b9cec2;color:#34413b;box-shadow:0 4px 14px #78998918}
 .view{display:none}.view.active{display:block}
@@ -70,3 +70,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
 .mainTab.active .tabIcon{color:#527663}
 .actionIcon{width:17px;height:17px;vertical-align:-3px;margin-right:6px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:560px){.mainTab{gap:6px}.mainTab .tabIcon{width:19px;height:19px;flex-basis:19px}}
+
+.topicToolbar{display:grid;grid-template-columns:minmax(180px,1fr) minmax(190px,.7fr) auto;gap:10px;margin:16px 0}
+.topicToolbar input,.topicToolbar select{width:100%}
+.topicRandom{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#f7faf7}
+.topicRandom p{margin:0;line-height:1.55;font-size:16px}
+.topicCard{min-height:140px;justify-content:space-between}
+.topicCard .tag{align-self:flex-start}
+@media(max-width:850px){.mainTabs{grid-template-columns:repeat(3,minmax(0,1fr))}.topicToolbar{grid-template-columns:1fr 1fr}.topicToolbar input{grid-column:1/-1}.topicToolbar button{grid-column:1/-1}}
+@media(max-width:560px){.topicToolbar{grid-template-columns:1fr}.topicToolbar input,.topicToolbar button{grid-column:auto}.topicRandom{align-items:stretch;flex-direction:column}.topicRandom button{width:100%}}

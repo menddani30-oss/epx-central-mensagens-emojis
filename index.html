@@ -13,12 +13,12 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<title>EPX — Central de Mensagens & Emojis V1.7</title>
+<title>EPX — Central de Mensagens & Emojis V1.8</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header>
- <div class="brand"><img class="brandIcon" src="epx-icon.png" alt="Ícone EPX"><span>EPX</span> • CENTRAL CRIATIVA • V1.7</div>
+ <div class="brand"><img class="brandIcon" src="epx-icon.png" alt="Ícone EPX"><span>EPX</span> • CENTRAL CRIATIVA • V1.8</div>
  <h1>💬 Mensagens & Emojis</h1>
  <p class="sub" id="appSubtitle">Tudo separado por abas e caminhos: mensagens, emojis e surpresa. ✨</p>
  <div class="languageBar">
@@ -35,6 +35,7 @@
 <main class="wrap">
  <nav class="mainTabs" aria-label="Seções principais">
   <button class="mainTab active" data-view="messagesView">💬 Mensagens</button>
+  <button class="mainTab" data-view="topicView">💡 Puxar assunto</button>
   <button class="mainTab" data-view="emojiView">😀 Emojis</button>
   <button class="mainTab" data-view="surpriseView">🎲 Surpresa</button>
   <button class="mainTab" data-view="writerView">✍️ Escrever</button>
@@ -55,6 +56,24 @@
   <nav class="tabs categoryTabs" id="tabs"></nav>
   <div class="sectiontitle"><h2 id="listTitle">🌟 Todas as mensagens</h2><span class="count" id="count"></span></div>
   <section class="grid" id="messages"></section>
+ </section>
+
+ <section id="topicView" class="view">
+  <div class="intro panel">
+   <h2>💡 Puxar assunto</h2>
+   <p class="hint">Perguntas curtas para movimentar o chat e conversar sobre a live, o conteúdo e o que vem por aí.</p>
+  </div>
+  <div class="topicToolbar">
+   <input id="topicSearch" type="search" placeholder="🔎 Buscar um assunto..." aria-label="Buscar assunto">
+   <select id="topicCategory" aria-label="Categoria do assunto"></select>
+   <button class="primary" id="topicRandomBtn" type="button">🎲 Sortear pergunta</button>
+  </div>
+  <div class="topicRandom panel" aria-live="polite">
+   <p id="topicRandomText">Escolha uma pergunta ou sorteie uma para começar a conversa. ✨</p>
+   <button class="secondary" id="topicRandomCopy" type="button">📋 Copiar pergunta</button>
+  </div>
+  <div class="sectiontitle"><h2 id="topicListTitle">💬 Ideias para o chat</h2><span class="count" id="topicCount"></span></div>
+  <section class="grid" id="topicGrid"></section>
  </section>
 
  <section id="emojiView" class="view">
@@ -81,7 +100,7 @@
     <option value="game">🎮 Games</option><option value="support">🤝 Apoio</option>
     <option value="goodbye">🌙 Despedidas</option>
    </select>
-   <div class="randomText" id="randomText">Sua mensagem surpresa aparecerá aqui. ✨</div>
+   <div class="randomText" id="randomText" aria-live="polite">Sua mensagem surpresa aparecerá aqui. ✨</div>
    <div class="actions centered">
     <button class="primary" id="randomBtn">🎲 Sortear mensagem</button>
     <button class="secondary" id="randomCopy">📋 Copiar</button>
@@ -100,7 +119,7 @@
     <button class="secondary" id="copyManual">📋 Copiar texto</button>
     <button class="secondary" id="clearManual">🗑️ Limpar</button>
    </div>
-   <p class="writerStatus" id="writerStatus">A revisão funciona sem internet e ajusta espaços, pontuação, início de frases e alguns erros comuns de escrita. Para uma análise gramatical completa, seria necessário um corretor linguístico online.</p>
+   <p class="writerStatus" id="writerStatus" aria-live="polite">A revisão funciona sem internet e ajusta espaços, pontuação, início de frases e alguns erros comuns de escrita. Para uma análise gramatical completa, seria necessário um corretor linguístico online.</p>
   </div>
  </section>
 
@@ -133,8 +152,8 @@
 
  <footer>EPX • Central de comunicação para lives • Seus favoritos e histórico ficam salvos neste dispositivo.</footer>
 </main>
-<div class="toast" id="toast">Copiado! 📋</div>
-<div class="qrModal" id="qrModal" role="dialog" aria-modal="true" aria-label="QR Code ampliado">
+<div class="toast" id="toast" role="status" aria-live="polite">Copiado! 📋</div>
+<div class="qrModal" id="qrModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="QR Code ampliado">
  <div class="qrModalInner"><button type="button" id="closeQr" aria-label="Fechar">✕</button><img id="modalQrImage" alt="QR Code ampliado"><p id="modalQrCaption"></p></div>
 </div>
 <script src="app.js" defer></script>
