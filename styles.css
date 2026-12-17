@@ -306,16 +306,26 @@ button:active { transform: scale(.98); }
 .topicCard { min-height: 140px; justify-content: space-between; }
 .topicCard .tag { align-self: flex-start; }
 
-.emojiGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 8px; }
+.emojiToolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin: 13px 0 10px; }
+.emojiSearch { display: grid; flex: 1; gap: 6px; max-width: 560px; }
+.emojiSearch label { color: var(--text); font-size: 12px; font-weight: 750; }
+.emojiSearch small { color: var(--muted); font-size: 11px; line-height: 1.4; }
+.emojiSearch input { width: 100%; padding: 11px 13px; }
+#emojiCount { padding-bottom: 11px; white-space: nowrap; }
+.emojiGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 8px; }
 .emoji {
-  padding: 9px 4px;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 4px;
   color: var(--text);
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 12px;
-  font-size: 27px;
+  font-size: clamp(24px, 2.5vw, 30px);
+  transition: background-color .15s ease, border-color .15s ease, transform .15s ease;
 }
-.emoji:hover { background: var(--accent-soft); border-color: var(--line-strong); }
+.emoji:hover, .emoji:focus-visible { background: var(--accent-soft); border-color: var(--line-strong); }
 
 .emojiSurprise {
   display: grid;
@@ -456,6 +466,8 @@ footer { margin-top: 28px; color: var(--muted); font-size: 12px; line-height: 1.
   .emojiCategoryTabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tab { min-height: 40px; padding: 8px 7px; font-size: 12px; }
   .pathTitle { align-items: flex-start; flex-direction: column; gap: 3px; }
+  .emojiToolbar { align-items: stretch; flex-direction: column; gap: 6px; }
+  #emojiCount { align-self: flex-start; padding-bottom: 0; }
   .sectiontitle h2 { font-size: 17px; }
   .grid { grid-template-columns: 1fr; gap: 9px; }
   .msg { padding: 14px; }

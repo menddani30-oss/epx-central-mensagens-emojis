@@ -83,6 +83,14 @@
   </div>
   <div class="pathTitle"><span>📂 Caminhos de emojis</span><small>Escolha um grupo</small></div>
   <nav class="tabs emojiCategoryTabs" id="emojiTabs" aria-label="Categorias de emojis"></nav>
+  <div class="emojiToolbar">
+   <div class="emojiSearch">
+    <label for="emojiSearch" id="emojiSearchLabel">🔎 Filtrar emojis do grupo</label>
+    <input id="emojiSearch" type="search" placeholder="Digite ou cole um emoji..." aria-label="Digite ou cole um emoji para filtrar este grupo">
+    <small id="emojiSearchHint">Filtra pelos emojis digitados ou colados; não pesquisa nomes ou significados.</small>
+   </div>
+   <span class="count" id="emojiCount" aria-live="polite">0 emojis</span>
+  </div>
   <div class="emojiSurprise panel">
    <div class="emojiSurpriseText">
     <h3 id="emojiSurpriseTitle">🎲 Emoji-surpresa</h3>

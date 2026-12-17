@@ -1,6 +1,6 @@
 # EPX — Central de Mensagens & Emojis V1.8
 
-Aplicativo web estático para navegar por mensagens, perguntas para movimentar o chat, emojis e ferramentas de escrita, com suporte a vários idiomas. O pacote também inclui configuração PWA para instalar o app no celular e abrir uma versão já carregada sem conexão. A versão 1.8 amplia as mensagens de interação, cria uma área de assuntos por categoria e reforça a tolerância a dados locais inválidos e falhas de cópia. Esta revisão reorganiza a navegação e deixa as categorias mais visíveis em telas grandes e pequenas, mantém o editor interno com revisão de texto e inclui um sorteio de emoji por grupo.
+Aplicativo web estático para navegar por mensagens, perguntas para movimentar o chat, emojis e ferramentas de escrita, com suporte a vários idiomas. O pacote também inclui configuração PWA para instalar o app no celular e abrir uma versão já carregada sem conexão. A versão 1.8 amplia as mensagens de interação, cria uma área de assuntos por categoria e reforça a tolerância a dados locais inválidos e falhas de cópia. Esta revisão reorganiza a navegação e deixa as categorias mais visíveis em telas grandes e pequenas, mantém o editor interno com revisão de texto, inclui sorteio de emoji por grupo e uma busca que filtra emojis digitados ou colados; o sorteio acompanha os resultados do filtro.
 
 ## Arquivos
 

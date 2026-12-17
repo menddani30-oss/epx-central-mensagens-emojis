@@ -241,11 +241,32 @@ document.querySelectorAll(".mainTab").forEach(b=>b.onclick=()=>{
 });
 $("#randomBtn").onclick=drawRandom;$("#randomCopy").onclick=()=>currentRandom?copyText(currentRandom.text):toast(tr("sortFirst"));
 $("#topicSearch").addEventListener("input",renderTopics);$("#topicCategory").addEventListener("change",renderTopics);
-$("#topicRandomBtn").onclick=drawRandomTopic;$("#topicRandomCopy").onclick=()=>currentTopic?copyText(currentTopic.text):toast(tr("topicDrawFirst"));
-$("#search").addEventListener("input",renderMessages);$("#sort").onchange=renderMessages;$("#tone").onchange=renderMessages;
-document.querySelectorAll(".quick").forEach(b=>b.onclick=()=>copyText(b.dataset.text));
-function renderEmojiTabs(){$("#emojiTabs").innerHTML=Object.keys(emojiSets).map(k=>`<button class="tab ${activeEmoji===k?"active":""}" data-emojicat="${k}">${k}</button>`).join("");document.querySelectorAll("[data-emojicat]").forEach(b=>b.onclick=()=>{activeEmoji=b.dataset.emojicat;resetEmojiSurprise();renderEmojiTabs();renderEmojis()})}
-function renderEmojis(){$("#emojiGrid").innerHTML=emojiSets[activeEmoji].split(" ").map(e=>`<button class="emoji" title="Copiar ${e}">${e}</button>`).join("");document.querySelectorAll(".emoji").forEach(b=>b.onclick=()=>copyText(b.textContent))}
+	 $("#topicRandomBtn").onclick=drawRandomTopic;$("#topicRandomCopy").onclick=()=>currentTopic?copyText(currentTopic.text):toast(tr("topicDrawFirst"));
+	 $("#search").addEventListener("input",renderMessages);$("#sort").onchange=renderMessages;$("#tone").onchange=renderMessages;
+	 document.querySelectorAll(".quick").forEach(b=>b.onclick=()=>copyText(b.dataset.text));
+function renderEmojiTabs(){
+ $("#emojiTabs").innerHTML=Object.keys(emojiSets).map(k=>`<button class="tab ${activeEmoji===k?"active":""}" data-emojicat="${k}">${k}</button>`).join("");
+ document.querySelectorAll("[data-emojicat]").forEach(b=>b.onclick=()=>{
+  activeEmoji=b.dataset.emojicat;
+  $("#emojiSearch").value="";
+  resetEmojiSurprise();
+  renderEmojiTabs();
+  renderEmojis();
+ });
+}
+function renderEmojis(){
+ const labels=emojiUiTranslations[currentLanguage]||emojiUiTranslations["pt-BR"];
+ const all=(emojiSets[activeEmoji]||"").split(/\s+/).filter(Boolean);
+ const query=$("#emojiSearch").value.trim();
+ const list=query?all.filter(emoji=>emoji.includes(query)):all;
+ $("#emojiCount").textContent=labels.count(list.length);
+ $("#drawRandomEmoji").disabled=list.length===0;
+ $("#emojiGrid").innerHTML=list.length
+  ?list.map(emoji=>`<button class="emoji" type="button" title="Copiar ${emoji}" aria-label="Copiar emoji ${emoji}">${emoji}</button>`).join("")
+  :`<div class="empty emojiEmpty" role="status">${labels.noResults}</div>`;
+ document.querySelectorAll(".emoji").forEach(b=>b.onclick=()=>copyText(b.textContent));
+}
+$("#emojiSearch").addEventListener("input",()=>{resetEmojiSurprise();renderEmojis()});
 function resetEmojiSurprise(){
  currentSurpriseEmoji=null;
  const labels=emojiUiTranslations[currentLanguage]||emojiUiTranslations["pt-BR"];
@@ -254,7 +275,8 @@ function resetEmojiSurprise(){
  $("#copyRandomEmoji").disabled=true;
 }
 function drawRandomEmoji(){
- const pool=(emojiSets[activeEmoji]||"").split(/\s+/).filter(Boolean);
+ const query=$("#emojiSearch").value.trim();
+ const pool=(emojiSets[activeEmoji]||"").split(/\s+/).filter(emoji=>!query||emoji.includes(query));
  if(!pool.length)return;
  let choices=pool.filter(emoji=>emoji!==lastSurpriseEmoji);
  if(!choices.length)choices=pool;
@@ -401,11 +423,11 @@ ko:{
 }
 };
 const emojiUiTranslations={
- "pt-BR":{title:"🎲 Emoji-surpresa",hint:"Sorteie um emoji do grupo selecionado. Troque de grupo para explorar outras opções.",draw:"🎲 Sortear emoji",copy:"📋 Copiar emoji",waiting:"Nenhum emoji sorteado ainda",result:"Emoji sorteado"},
- en:{title:"🎲 Surprise emoji",hint:"Pick a random emoji from the selected group. Switch groups to explore other options.",draw:"🎲 Pick an emoji",copy:"📋 Copy emoji",waiting:"No emoji drawn yet",result:"Random emoji"},
- ja:{title:"🎲 おまかせ絵文字",hint:"選択中のグループから絵文字を選びます。グループを切り替えて別の候補を試せます。",draw:"🎲 絵文字を選ぶ",copy:"📋 絵文字をコピー",waiting:"絵文字はまだ選ばれていません",result:"選ばれた絵文字"},
- ko:{title:"🎲 랜덤 이모지",hint:"선택한 그룹에서 이모지를 뽑습니다. 그룹을 바꾸면 다른 이모지를 만나볼 수 있어요.",draw:"🎲 이모지 뽑기",copy:"📋 이모지 복사",waiting:"아직 이모지를 뽑지 않았어요",result:"뽑힌 이모지"},
- "zh-CN":{title:"🎲 随机表情",hint:"从当前选定的分组中随机抽取表情。切换分组即可探索其他表情。",draw:"🎲 抽取表情",copy:"📋 复制表情",waiting:"尚未抽取表情",result:"抽取的表情"}
+ "pt-BR":{title:"🎲 Emoji-surpresa",hint:"Sorteie entre os emojis visíveis pelo filtro atual. Troque de grupo para explorar outras opções.",searchLabel:"🔎 Filtrar emojis do grupo",searchPlaceholder:"Digite ou cole um emoji...",searchHelp:"Filtra pelos emojis digitados ou colados; não pesquisa nomes ou significados.",count:n=>`${n} ${n===1?"emoji":"emojis"}`,noResults:"Nenhum emoji corresponde. Tente digitar ou colar um emoji do grupo.",draw:"🎲 Sortear emoji",copy:"📋 Copiar emoji",waiting:"Nenhum emoji sorteado ainda",result:"Emoji sorteado"},
+ en:{title:"🎲 Surprise emoji",hint:"Draw from the emojis currently visible in the filter. Switch groups to explore other options.",searchLabel:"🔎 Filter this emoji group",searchPlaceholder:"Type or paste an emoji...",searchHelp:"Filters emojis you type or paste; it does not search names or meanings.",count:n=>`${n} ${n===1?"emoji":"emojis"}`,noResults:"No matching emoji. Try typing or pasting an emoji from this group.",draw:"🎲 Pick an emoji",copy:"📋 Copy emoji",waiting:"No emoji drawn yet",result:"Random emoji"},
+ ja:{title:"🎲 おまかせ絵文字",hint:"現在のフィルターに表示されている絵文字から抽選します。グループを切り替えて別の候補を試せます。",searchLabel:"🔎 このグループの絵文字を絞り込む",searchPlaceholder:"絵文字を入力または貼り付け...",searchHelp:"入力または貼り付けた絵文字で絞り込みます。名前や意味の検索には対応していません。",count:n=>`${n} 個の絵文字`,noResults:"一致する絵文字がありません。グループ内の絵文字を入力または貼り付けてください。",draw:"🎲 絵文字を選ぶ",copy:"📋 絵文字をコピー",waiting:"絵文字はまだ選ばれていません",result:"選ばれた絵文字"},
+ ko:{title:"🎲 랜덤 이모지",hint:"현재 필터에 표시된 이모지 중에서 뽑습니다. 그룹을 바꾸면 다른 이모지를 만나볼 수 있어요.",searchLabel:"🔎 이모지 그룹 필터",searchPlaceholder:"이모지를 입력하거나 붙여넣으세요...",searchHelp:"입력하거나 붙여넣은 이모지를 필터링합니다. 이름이나 의미 검색은 지원하지 않습니다.",count:n=>`${n}개 이모지`,noResults:"일치하는 이모지가 없습니다. 이 그룹의 이모지를 입력하거나 붙여넣어 보세요.",draw:"🎲 이모지 뽑기",copy:"📋 이모지 복사",waiting:"아직 이모지를 뽑지 않았어요",result:"뽑힌 이모지"},
+ "zh-CN":{title:"🎲 随机表情",hint:"从当前筛选后显示的表情中随机抽取。切换分组可探索其他表情。",searchLabel:"🔎 筛选此表情分组",searchPlaceholder:"输入或粘贴表情...",searchHelp:"按输入或粘贴的表情筛选，不支持搜索表情名称或含义。",count:n=>`${n} 个表情`,noResults:"没有匹配的表情。请尝试输入或粘贴此分组中的表情。",draw:"🎲 抽取表情",copy:"📋 复制表情",waiting:"尚未抽取表情",result:"抽取的表情"}
 };
 let currentLanguage=safeStorageGet("epx_language","pt-BR");
 if(!translations[currentLanguage])currentLanguage="pt-BR";
@@ -435,6 +457,10 @@ function applyLanguage(){
 	 $("#languageLabel").textContent=t.language;
 	 $("#appSubtitle").textContent=t.subtitle;
 	 const emojiUi=emojiUiTranslations[currentLanguage]||emojiUiTranslations["pt-BR"];
+	 $("#emojiSearchLabel").textContent=emojiUi.searchLabel;
+	 $("#emojiSearch").placeholder=emojiUi.searchPlaceholder;
+	 $("#emojiSearch").setAttribute("aria-label",emojiUi.searchLabel.replace(/^🔎\s*/,""));
+	 $("#emojiSearchHint").textContent=emojiUi.searchHelp;
 	 $("#emojiSurpriseTitle").textContent=emojiUi.title;
 	 $("#emojiSurpriseHint").textContent=emojiUi.hint;
 	 $("#drawRandomEmoji").textContent=emojiUi.draw;
